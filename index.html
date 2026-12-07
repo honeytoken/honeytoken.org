@@ -36,8 +36,28 @@
     <div class="cta"><a class="btn primary" href="/waitlist/">Get notified at launch</a><a class="btn" href="https://honey-streaming.com" rel="noopener">Visit Honey Streaming</a><a class="btn" href="#how">How it works</a></div>
     <span class="tag">Premium entertainment for grown-ups</span>
   </div>
-  <img class="logo" src="img/logo.svg" alt="Honey Streaming logo" width="320" height="320">
+  <div class="hero-media">
+    <img class="hero-poster" src="media/hero-bike-poster.jpg" alt="Maddie Hart, Honey Streaming's spokesperson, riding a stationary bike in a sunlit loft gym with the Honey Streaming app on a tablet." width="1280" height="720">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="media/hero-bike-poster.jpg" aria-label="Maddie Hart, Honey Streaming's spokesperson, riding a stationary bike in a sunlit loft gym while the Honey Streaming app plays on a tablet. She turns to the camera and smiles.">
+      <source data-desktop="media/hero-bike-desktop.webm" data-mobile="media/hero-bike-mobile.webm" type="video/webm">
+      <source data-desktop="media/hero-bike-desktop.mp4" data-mobile="media/hero-bike-mobile.mp4" type="video/mp4">
+    </video>
+  </div>
 </div></section>
+<script>
+(function(){
+  var v=document.querySelector('.hero-video');
+  if(!v) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.remove(); return; }
+  var mobile=window.matchMedia('(max-width:820px)').matches;
+  var srcs=v.querySelectorAll('source');
+  for(var i=0;i<srcs.length;i++){ srcs[i].src=mobile?srcs[i].dataset.mobile:srcs[i].dataset.desktop; }
+  if(mobile) v.setAttribute('poster','media/hero-bike-poster-mobile.jpg');
+  v.load();
+  var p=v.play();
+  if(p&&p.catch) p.catch(function(){});
+})();
+</script>
 
 <section id="how"><div class="wrap">
   <span class="eyebrow">How it works</span>
